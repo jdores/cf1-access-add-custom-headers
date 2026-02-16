@@ -79,6 +79,6 @@ Then:
 - **`design/prd.md`** is always kept up to date — it represents the current spec, not the original
 - **`design/changelog.md`** tracks every code change with timestamps, files modified, and linked requirements
 - **`design/change-request.md`** uses numbered IDs (CR-001, CR-002, ...) with priority, description, and acceptance criteria
-- **`design/rules.md`** defines repository rules the LLM must always follow (MIT license, secrets audit, push policy, Wrangler version policy)
+- **`design/rules.md`** defines repository rules the LLM must always follow (MIT license, secrets audit, push policy, Wrangler version policy, observability)
 - Code is **never pushed** without an explicit `/push` command
 - All projects use the **MIT License**

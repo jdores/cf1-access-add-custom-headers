@@ -32,6 +32,15 @@ Rules the LLM must follow for all code in this repository.
 - **Before running any Wrangler command**, check the installed version (`npx wrangler --version`) and compare it to the latest available version (`npm view wrangler version`).
 - If the installed version is behind the latest, update it (`npm install wrangler@latest --save-dev`) before proceeding.
 
+## Observability
+
+- **Workers Observability must always be enabled.** When creating or updating a `wrangler.toml` (or `wrangler.jsonc`), ensure `[observability]` is present and enabled:
+  ```toml
+  [observability]
+  enabled = true
+  ```
+- If a project already has a Wrangler config without this section, add it.
+
 ## Push Policy
 
 - **Never push code to a remote repository unless the user explicitly runs the `/push` command.** No exceptions — do not push as part of any other workflow, even if it seems convenient.

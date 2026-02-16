@@ -9,7 +9,7 @@ Rules the LLM must follow for all code in this repository.
 
 ## Git & GitHub
 
-- **Before the first push**, ask the user for the remote repository URL. Do not assume or guess it.
+- **Before the first push**, ask the user for the remote repository URL. Do not assume or guess it. Alternatively, the user can provide the URL as an argument to the `/push` command (e.g., `/push https://github.com/user/repo`). If a remote already exists and the provided URL differs, ask for confirmation before overwriting.
 - **Before every push**, audit the entire project directory for passwords, secrets, API keys, tokens, and credentials. This includes:
   - Environment variables with sensitive values (`.env` files, `wrangler.toml` secrets, etc.)
   - Hardcoded strings that look like keys or tokens

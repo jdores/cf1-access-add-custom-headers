@@ -94,12 +94,22 @@ In OpenCode, type:
 /push
 ```
 
+Or with a target repository:
+
+```
+/push https://github.com/user/repo
+```
+
 Or copy and paste this:
 
 ---
 
 Before pushing, follow these steps in order:
 
-1. **First push only:** If no remote has been configured yet, ask me for the repository URL and set it up.
+1. **Configure remote:**
+   - If I provide a repository URL below, use it. Check if a remote `origin` already exists — if it does and it differs from the URL I provided, show me the current and new URLs and ask for confirmation before overwriting.
+   - If I don't provide a URL and no remote has been configured yet, ask me for the repository URL and set it up.
 2. **Secrets audit:** Scan the entire project directory for passwords, secrets, API keys, tokens, and credentials. Report any findings and stop — do not push until I confirm the issue is resolved.
 3. **Push:** If the audit is clean, push the current branch to the remote.
+
+**Target repository URL (optional):** *(paste URL here or leave blank)*

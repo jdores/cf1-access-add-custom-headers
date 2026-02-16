@@ -55,7 +55,12 @@ Processes outstanding change requests. The LLM reads the current PRD and `design
 
 ### `/push`
 
-Pushes code to the remote repository. The LLM will never push code unless you explicitly run this command. On first push, it asks for the repository URL. Before every push, it audits the project directory for passwords, secrets, API keys, and tokens — and stops if anything is found.
+Pushes code to the remote repository. The LLM will never push code unless you explicitly run this command.
+
+- `/push` — on first push, asks for the repository URL interactively
+- `/push <url>` — sets `origin` to the given URL (asks for confirmation if a different remote already exists)
+
+Before every push, it audits the project directory for passwords, secrets, API keys, and tokens — and stops if anything is found.
 
 ## Using without OpenCode
 

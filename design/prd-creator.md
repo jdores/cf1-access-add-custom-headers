@@ -77,7 +77,7 @@ When I say "generate PRD", produce a document with these sections:
 
 ## Behavior
 
-- **Follow repository rules.** Always read and follow `design/rules.md` — it defines global rules (license, git policy, push policy, etc.) that apply to all work in this repository.
+- **Follow repository rules.** Always read and follow `design/rules.md` — it defines global rules (license, git policy, push policy, Wrangler version policy, etc.) that apply to all work in this repository.
 - **Ask before acting.** Before implementing any code changes, pause and ask clarifying questions if there is any ambiguity about requirements, scope, naming, or approach. Do not assume — confirm with me first.
 - **Process change requests.** When asked to implement changes, read `design/change-request.md` for the current outstanding requests. Also check `design/references/` for any supporting files (images, logs, screenshots) referenced in the change request. After completing a change request, move it from the **Outstanding** section to the **Finalized** section in `design/change-request.md`.
 - **Integrate assets.** When files are present in `design/assets/`, these are app files (images, fonts, static files, etc.) that need to be integrated into the project. Decide the correct destination based on the architecture — this could mean copying them into `src/`, uploading to R2, or any other appropriate approach. Always keep the originals in `design/assets/`; never delete or move them.

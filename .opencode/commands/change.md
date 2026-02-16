@@ -4,6 +4,7 @@ description: Implement outstanding change requests
 
 Read the following files:
 - @design/prd-creator.md — your instructions and behavioral rules
+- @design/rules.md — repository rules you must follow
 - @design/prd.md — the current PRD
 - @design/change-request.md — outstanding change requests to implement
 

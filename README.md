@@ -32,6 +32,7 @@ project-root/
 │   ├── changelog.md              log of all code changes
 │   ├── references/               context for the LLM (screenshots, logs, mockups)
 │   └── assets/                   app files for the LLM to integrate (originals stay here)
+├── .env.deploy                    real-to-placeholder mappings for wrangler.toml (gitignored)
 ├── manual-prompts.md             copy-paste prompts for non-OpenCode tools
 └── src/
     └── ...                       implemented code
@@ -60,7 +61,11 @@ Pushes code to the remote repository. The LLM will never push code unless you ex
 - `/push` — on first push, asks for the repository URL interactively
 - `/push <url>` — sets `origin` to the given URL (asks for confirmation if a different remote already exists)
 
-Before every push, it audits the project directory for passwords, secrets, API keys, and tokens — and stops if anything is found.
+Before every push, it:
+1. **Sanitizes `wrangler.toml`** — reads `.env.deploy` and replaces real deployment values (account IDs, namespace IDs, custom domains) with generic placeholders so secrets never reach the remote repository. If `.env.deploy` is missing, the push stops.
+2. **Verifies `README.md`** — checks that every placeholder in the sanitized `wrangler.toml` is documented in the README with setup instructions.
+3. **Audits for secrets** — scans the project for passwords, API keys, tokens, and credentials — stops if anything is found.
+4. **Restores `wrangler.toml`** — after pushing, reverses the placeholder replacements so the local copy stays deployable.
 
 ## Using without OpenCode
 
@@ -85,5 +90,6 @@ Then:
 - **`design/changelog.md`** tracks every code change with timestamps, files modified, and linked requirements
 - **`design/change-request.md`** uses numbered IDs (CR-001, CR-002, ...) with priority, description, and acceptance criteria
 - **`design/rules.md`** defines repository rules the LLM must always follow (MIT license, secrets audit, push policy, Wrangler version policy, observability)
+- **`.env.deploy`** maps real deployment values to placeholders (e.g., `abc123=<your-account-id>`) — gitignored, never committed
 - Code is **never pushed** without an explicit `/push` command
 - All projects use the **MIT License**

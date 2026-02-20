@@ -25,6 +25,7 @@ project-root/
 │   │   └── ...
 │   └── assets/                 # app files for the LLM to integrate (originals stay here)
 │       └── ...
+├── .env.deploy                 # real-to-placeholder mappings for wrangler.toml (gitignored)
 ├── manual-prompts.md           # reference — copy-paste prompts for non-OpenCode tools
 └── src/
     └── ...                     # implemented code

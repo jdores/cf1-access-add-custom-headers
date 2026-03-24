@@ -1,6 +1,6 @@
 # CF1 Access Add Custom Headers
 
-A Cloudflare Worker that adds custom HTTP headers to requests passing through a Cloudflare Access-protected application. Deployed as a route on `httpbin.jdores.xyz`, it enriches `GET /get` requests with device and location metadata before forwarding to the origin.
+A Cloudflare Worker that adds custom HTTP headers to requests passing through a Cloudflare Access-protected application. Deployed as a route on your domain, it enriches `GET /get` requests with device and location metadata before forwarding to the origin.
 
 ## Custom Headers
 
@@ -26,10 +26,9 @@ Replace placeholder values with your own:
 
 | Placeholder | Where to find it |
 |---|---|
-| `account_id` | Cloudflare dashboard → any zone → **Overview** → **Account ID** |
-| `CF_ACCOUNT_ID` var | Same account ID |
-| Route `pattern` | The domain your app is served on (e.g., `httpbin.example.com/*`) |
-| Route `zone_name` | The parent zone (e.g., `example.com`) |
+| `<your-account-id>` | Cloudflare dashboard → any zone → **Overview** → **Account ID** (right sidebar). Used for both `account_id` and the `CF_ACCOUNT_ID` var. |
+| `<your-custom-domain>` | The domain your Access-protected app is served on (e.g., `app.example.com`). Must be a subdomain of a zone in your Cloudflare account. |
+| `<your-zone-name>` | The parent zone of your custom domain (e.g., `example.com`). |
 
 ### Secrets
 
@@ -50,7 +49,7 @@ npm run deploy     # wrangler deploy — deploy to Cloudflare
 
 ## How It Works
 
-1. Worker intercepts all requests on the `httpbin.jdores.xyz` route
+1. Worker intercepts all requests on the configured route
 2. Non-matching requests (not `GET /get`) pass through immediately
 3. For `GET /get`:
    - Reads `request.cf.city` for the city header

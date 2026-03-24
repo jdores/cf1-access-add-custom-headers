@@ -33,4 +33,14 @@
 
 ## Finalized
 
-<!-- Completed change requests are moved here by the LLM after implementation. -->
+### CR-001: Implement PRD
+**Priority:** P0
+**Description:** Initial implementation of the full PRD — project scaffolding, worker code, configuration, and documentation.
+**Completed:** 2026-03-24
+**Files created:** `package.json`, `tsconfig.json`, `wrangler.toml`, `.env.deploy`, `.gitignore`, `LICENSE`, `src/index.ts`, `README.md`, `design/changelog.md`
+**Acceptance criteria:**
+- [x] Worker builds successfully (`wrangler deploy --dry-run`)
+- [x] FR-001 through FR-007 implemented in `src/index.ts`
+- [x] `wrangler.toml` has route, vars, and observability configured
+- [x] `.env.deploy` has real-to-placeholder mappings for account ID, domain, zone
+- [x] README documents setup, secrets, and development workflow

@@ -1,3 +1,16 @@
-.DS_Store
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Wrangler
+.wrangler/
+
+# Environment and secrets
 .env
 .env.*
+.dev.vars
+
+# OS
+.DS_Store

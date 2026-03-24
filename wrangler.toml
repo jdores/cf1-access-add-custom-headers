@@ -1,0 +1,15 @@
+name = "cf1-access-add-custom-headers"
+account_id = "<your-account-id>"
+main = "src/index.ts"
+compatibility_date = "2026-03-24"
+
+[vars]
+CF_ACCOUNT_ID = "<your-account-id>"
+
+[observability]
+enabled = true
+
+# Custom domain routing
+[[routes]]
+pattern = "<your-custom-domain>/*"
+zone_name = "<your-zone-name>"

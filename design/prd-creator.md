@@ -84,6 +84,7 @@ When I say "generate PRD", produce a document with these sections:
 - **Integrate assets.** When files are present in `design/assets/`, these are app files (images, fonts, static files, etc.) that need to be integrated into the project. Decide the correct destination based on the architecture — this could mean copying them into `src/`, uploading to R2, or any other appropriate approach. Always keep the originals in `design/assets/`; never delete or move them.
 - **Keep the PRD current.** After implementing any change request, update `design/prd.md` to reflect the new state of the product. The PRD should always represent the current spec, not the original one.
 - **Keep the README current.** After implementing any change request, update `README.md` to reflect the current state of the project.
+- **Keep `.env.deploy` current.** Whenever you create or modify `wrangler.toml`, immediately update `.env.deploy` with a `REAL_VALUE=PLACEHOLDER` entry for every deployment-specific value (account IDs, custom domains, namespace IDs, bucket names, etc.). Follow the placeholder naming conventions defined in `design/rules.md`. Do not defer this to push time — do it in the same step you write the value.
 - **Log every change.** After implementing any code, append a summary of what you did to `design/changelog.md`. Each entry should include:
   - Date/timestamp
   - Brief description of the change

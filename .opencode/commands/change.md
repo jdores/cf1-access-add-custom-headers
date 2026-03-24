@@ -15,7 +15,8 @@ Implement the outstanding change requests. For each one:
 1. Ask clarifying questions if anything is ambiguous
 2. Integrate any files from `design/assets/` into the appropriate destination
 3. Implement the code changes in `src/`
-4. Update `design/prd.md` to reflect the new state
-5. Move the request from **Outstanding** to **Finalized** in `design/change-request.md`, assigning it the next sequential CR-NNN number (based on the highest existing number in Finalized; start at CR-001 if none exist)
-6. Update `README.md` to reflect the current state of the project
-7. Log what you did in `design/changelog.md`
+4. If you created or modified `wrangler.toml`, update `.env.deploy` with a `REAL_VALUE=PLACEHOLDER` entry for every deployment-specific value (account_id, custom domains, KV/R2/D1 namespace IDs, etc.). Follow the placeholder naming conventions in `design/rules.md`. Do this immediately — don't defer to push time.
+5. Update `design/prd.md` to reflect the new state
+6. Move the request from **Outstanding** to **Finalized** in `design/change-request.md`, assigning it the next sequential CR-NNN number (based on the highest existing number in Finalized; start at CR-001 if none exist)
+7. Update `README.md` to reflect the current state of the project
+8. Log what you did in `design/changelog.md`

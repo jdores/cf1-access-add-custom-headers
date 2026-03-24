@@ -19,6 +19,23 @@ Before starting discovery, create a `.env.deploy` file in the project root with 
 #
 # Format: REAL_VALUE=PLACEHOLDER
 # Lines starting with # are comments. Blank lines are ignored.
+#
+# Entries are added automatically as wrangler.toml is created and updated.
+# See design/rules.md for placeholder naming conventions.
+
+# Account
+
+# Routes
+
+# KV Namespaces
+
+# D1 Databases
+
+# R2 Buckets
+
+# Queues
+
+# Other Bindings
 ```
 
 Start with the Discovery phase — ask me clarifying questions before proposing anything. When I'm satisfied with the direction, I'll say "generate PRD" and you should write the output to `design/prd.md`.

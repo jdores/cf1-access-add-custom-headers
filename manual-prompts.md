@@ -80,7 +80,7 @@ Implement the outstanding change requests. For each one:
 2. Integrate any files from `design/assets/` into the appropriate destination
 3. Implement the code changes in `src/`
 4. Update `design/prd.md` to reflect the new state
-5. Move the request from **Outstanding** to **Finalized** in `design/change-request.md`
+5. Move the request from **Outstanding** to **Finalized** in `design/change-request.md`, assigning it the next sequential CR-NNN number (based on the highest existing number in Finalized; start at CR-001 if none exist)
 6. Update `README.md` to reflect the current state of the project
 7. Log what you did in `design/changelog.md`
 

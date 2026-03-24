@@ -6,17 +6,19 @@
 > 3. Check `design/assets/` for any app files (images, fonts, static files) that need to be integrated into the project. Always keep the originals in `design/assets/`.
 > 4. Implement the code changes in `src/`.
 > 5. Update `design/prd.md` to reflect the change.
-> 6. Move the completed request from **Outstanding** to **Finalized** below.
+> 6. Move the completed request from **Outstanding** to **Finalized** below, assigning it the next sequential `CR-NNN` number (based on the highest existing number in **Finalized**; start at `CR-001` if none exist).
 > 7. Update `README.md` to reflect the current state of the project.
 > 8. Append an entry to `design/changelog.md`.
+>
+> **Numbering:** Change requests in **Outstanding** are unnumbered. Numbers are assigned only when a request is moved to **Finalized**. This prevents misnumbering when multiple requests are added concurrently.
 
 ---
 
 ## Outstanding
 
-<!-- Add change requests here using the format below:
+<!-- Add change requests here using the format below (do NOT include a CR number):
 
-### CR-001: Short title
+### Short title
 **Priority:** P0 / P1 / P2
 **Description:** What needs to change and why.
 **References:** (optional) List any files in design/references/ that provide context.

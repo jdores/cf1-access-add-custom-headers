@@ -88,7 +88,7 @@ Then:
 - **`design/assets/`** is for app files the LLM should integrate into the project — originals always stay here
 - **`design/prd.md`** is always kept up to date — it represents the current spec, not the original
 - **`design/changelog.md`** tracks every code change with timestamps, files modified, and linked requirements
-- **`design/change-request.md`** uses numbered IDs (CR-001, CR-002, ...) with priority, description, and acceptance criteria
+- **`design/change-request.md`** — change requests are added unnumbered; sequential CR-NNN IDs are assigned by the LLM only when a request is finalized
 - **`design/rules.md`** defines repository rules the LLM must always follow (MIT license, secrets audit, push policy, Wrangler version policy, observability)
 - **`.env.deploy`** maps real deployment values to placeholders (e.g., `abc123=<your-account-id>`) — gitignored, never committed
 - Code is **never pushed** without an explicit `/push` command
